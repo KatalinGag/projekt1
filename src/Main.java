@@ -103,10 +103,8 @@ public class Main {
 
     }
 
-
     public static void test() {
-        // vlastni testovani funkcnosti
-        //testuji vytvoreni objektu kvetiny a chyb. hlasky
+        // slouzi jen pro vlastni testovani funkcnosti, testuji vytvoreni objektu kvetiny a chyb. hlasky
         LocalDate dayNull = null;
 
         try {
