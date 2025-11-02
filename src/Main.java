@@ -29,7 +29,11 @@ public class Main {
         } catch (PlantException e) {
             System.err.println("Chyba vložení nové květiny: " + e.getMessage());
             return;
+        } catch (NullPointerException e) {
+            System.err.println("Chyba vložení nové květiny ( null ): " + e.getMessage());
+            return;
         }
+
 
         // 4. Pridani 10 tulipanu
         String tulipan = "Tulipán na prodej ";
@@ -40,6 +44,9 @@ public class Main {
             }
         } catch (PlantException e) {
             System.err.println("Chyba vložení tulipánů: " + e.getMessage());
+            return;
+        } catch (NullPointerException e) {
+            System.err.println("Chyba vložení tulipánů ( null ): " + e.getMessage());
             return;
         }
 
@@ -89,9 +96,10 @@ public class Main {
     public static void test() {
         // vlastni testovani funkcnosti
         //testuji vytvoreni objektu kvetiny a chyb. hlasky
+        LocalDate dayNull = null;
 
         try {
-            Plant kytka = new Plant("Orchidej", "Je bílá", LocalDate.of(2025, 1, 1),
+            Plant kytka = new Plant("Orchidej", "Je bílá", dayNull,  //LocalDate.of(2025, 1, 1),
                     LocalDate.of(2025, 1, 1), 5);
 
             System.out.println("Nově vytvořená kytka");
