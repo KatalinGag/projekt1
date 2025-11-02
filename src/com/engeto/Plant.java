@@ -83,9 +83,10 @@ public class Plant implements Comparable<Plant>{
 
     public String getWateringInfo () {
         // Vrátí textovou informaci obsahující název květiny, datum poslední zálivky a datum doporučené další zálivky
+        // Predpokladam, ze frekvence udává za kolik dni, ne kolikatý den. Napr. 7 znamena za 7 dni, ne kazdý 7. den.
         DateTimeFormatter mujFormatovac = DateTimeFormatter.ofPattern("dd.MM.yyyy");
         return "Název rostliny: "+name + " Datum zálivky: " + watering.format(mujFormatovac) + " Datum doporučené další zálivky: "
-                + watering.plusDays(frequencyOfWatering).format(mujFormatovac);
+                + watering.plusDays(frequencyOfWatering+1).format(mujFormatovac);
 
     }
 

@@ -7,21 +7,32 @@ import java.time.LocalDate;
 public class Main {
     public static void main(String[] args) {
 
-        Plants plants = new Plants();
+        Plants plantsOld = new Plants();
 
         // 1. nacteni souboru kvetiny settings.getFileName()
         try {
-            plants.loadPlantsFromFile(Settings.getFileName(), Settings.getDelimiter());
+            plantsOld.loadPlantsFromFile(Settings.getFileName(), Settings.getDelimiter());
         } catch (PlantException e) {
             System.err.println("Chyba načítání souboru: " + e.getMessage());
             return;
         }
 
+        System.out.println("Květiny v načteném seznamu. Soubor "+Settings.getFileName());
+        //for (int i = 0; i <  plantsCopy.getPlansSize(); i++) {
+        //    System.out.println(plantsCopy.getPlantInd(i));}
+        // tisk pres for nahradim metodou, zda se mi to lepsi
+        plantsOld.printPlants();
+
+
         // 2. Zobrazeni informaci o zalivce
-        System.out.println("Informace o zálivce");
-        for (int i = 0; i < plants.getPlansSize(); i++) {
-            System.out.println(plants.getPlantInd(i).getWateringInfo());
+        System.out.println("\nInformace o zálivce");
+        for (int i = 0; i < plantsOld.getPlansSize(); i++) {
+            System.out.println(plantsOld.getPlantInd(i).getWateringInfo());
         }
+
+        // Vytvoření kopie pro práci dál
+        Plants plants = plantsOld.getCopyPlants();
+
 
         // 3. Pridani nove kvetiny - Kaktus
         try {
@@ -33,7 +44,6 @@ public class Main {
             System.err.println("Chyba vložení nové květiny ( null ): " + e.getMessage());
             return;
         }
-
 
         // 4. Pridani 10 tulipanu
         String tulipan = "Tulipán na prodej ";
@@ -50,14 +60,13 @@ public class Main {
             return;
         }
 
-        System.out.println("\nKvětiny v seznamu. Soubor "+Settings.getFileName());
-        //for (int i = 0; i <  plants.getPlansSize(); i++) {
-        //    System.out.println(plants.getPlantInd(i));}
-        // tisk pres for nahradim metodou, zda se mi to lepsi
+
+        // 5. Smazani 3. kvetiny
+        plants.removePlantInd(2);
+
+        System.out.println("\nObsah pracovního seznamu květin po úpravách. Soubor "+Settings.getFileName());
         plants.printPlants();
 
-        // 5. Smazani 3. kvetiny - prodej
-        plants.removePlantInd(2);
 
         // 6. Ulozeni seznamu do noveho souboru settings.getFileNameNew()
         String fileNameNew = Settings.getFileNameNew(Settings.getFileName());
@@ -67,6 +76,7 @@ public class Main {
             System.err.println("Chyba vytvoření souboru: " + e.getMessage());
             return;
         }
+
 
         // 7. Nacteni noveho souboru settings.getFileNameNew()
         Plants plantsNew = new Plants();
@@ -78,10 +88,11 @@ public class Main {
         }
 
         // Kontrola nově vytvořeného seznamu.
+        System.out.println("\nObsah znovu načteného přeuloženého seznamu. Soubor "+fileNameNew);
         plantsNew.printPlants();
 
 
-        //8. Serazeni puvodniho sezmanu podle ruznych kriterii.
+        //8. Serazeni pracovniho sezmanu podle ruznych kriterii.
         plants.sortPlantsNameWatering();
         System.out.println("\nSeřazení podle názvu a data zálivky");
         plants.printPlants();

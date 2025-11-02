@@ -20,7 +20,14 @@ public class Plants {
         return new ArrayList<>(plants);
     }
 
-    public void addPlants(List<Plant> plants) {
+    public Plants getCopyPlants() {
+        // získání kopie seznamu květin jako Plants
+        Plants plantsCopy = new Plants();
+        plantsCopy.addPlants(plants);
+        return plantsCopy;
+    }
+
+    public void addPlants(List <Plant> plants) {
         // pridani seznamu kvetin
         this.plants.addAll(plants);
     }
